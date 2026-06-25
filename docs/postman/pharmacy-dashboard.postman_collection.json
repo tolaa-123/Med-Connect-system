@@ -1,0 +1,82 @@
+{
+  "info": {
+    "name": "Med-Connect Pharmacy Dashboard",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get My Pharmacy",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/pharmacies/me/pharmacy"
+      }
+    },
+    {
+      "name": "Create Pharmacy",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Bole Health Pharmacy\",\n  \"license_number\": \"ET-PHA-2026-1001\",\n  \"phone\": \"+251911234567\",\n  \"email\": \"bole@example.com\",\n  \"city\": \"Addis Ababa\",\n  \"sub_city\": \"Bole\",\n  \"address\": \"Bole Atlas\",\n  \"latitude\": 9.017,\n  \"longitude\": 38.75,\n  \"open_days\": [\"monday\",\"tuesday\",\"wednesday\",\"thursday\",\"friday\"],\n  \"opening_time\": \"08:00\",\n  \"closing_time\": \"22:00\",\n  \"tin_number\": \"0012345678\"\n}"
+        },
+        "url": "{{baseUrl}}/pharmacies"
+      }
+    },
+    {
+      "name": "List Inventory (Filtered)",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/inventory?search=paracetamol&supplier=ab suppliers&sort_by=expiration_date&sort_order=asc&page=1&limit=20"
+      }
+    },
+    {
+      "name": "Record Manual Cash Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"reservation_id\": \"{{reservationId}}\",\n  \"method\": \"pay_at_pharmacy\",\n  \"notes\": \"Cash counter payment\"\n}"
+        },
+        "url": "{{baseUrl}}/payments/manual"
+      }
+    },
+    {
+      "name": "Set Reservation Ready",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{token}}" },
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"ready_for_pickup\"\n}"
+        },
+        "url": "{{baseUrl}}/reservations/{{reservationId}}/status"
+      }
+    },
+    {
+      "name": "Export Sales CSV",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": "{{baseUrl}}/reports/export?type=sales&period=30"
+      }
+    }
+  ],
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000/api" },
+    { "key": "token", "value": "" },
+    { "key": "reservationId", "value": "" }
+  ]
+}
